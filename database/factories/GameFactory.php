@@ -27,8 +27,8 @@ class GameFactory extends Factory
                 'FPS'
             ]),
             'description' => fake()->paragraph(),
-            'realease_date' => fake()->date(),
-            'rating' => fake()->numberBetween(1,5)
+            'release_date' => fake()->date(),
+            'rating' => fake()->numberBetween(1, 5)
         ];
     }
 }

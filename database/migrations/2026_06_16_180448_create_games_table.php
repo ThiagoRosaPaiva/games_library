@@ -16,7 +16,7 @@ return new class extends Migration
             $table->string('name');
             $table->string('genre');
             $table->text('description');
-            $table->date('realease_date');
+            $table->date('release_date');
             $table->integer('rating');
             $table->timestamps();
         });
