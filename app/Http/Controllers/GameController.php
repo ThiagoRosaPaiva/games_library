@@ -56,7 +56,7 @@ class GameController extends Controller
      */
     public function edit(Game $game)
     {
-        //
+        return view('games.edit', compact('game'));
     }
 
     /**
@@ -64,7 +64,15 @@ class GameController extends Controller
      */
     public function update(Request $request, Game $game)
     {
-        //
+        $game->name = $request->name;
+        $game->genre = $request->genre;
+        $game->description = $request->description;
+        $game->release_date = $request->release_date;
+        $game->rating = $request->rating;
+
+        $game->save();
+
+        return redirect()->route('games.index');
     }
 
     /**
