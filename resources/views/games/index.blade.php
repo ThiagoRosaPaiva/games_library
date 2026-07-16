@@ -7,16 +7,23 @@
         <div class="game-card">
             <div class="game-header">
                 <h2>{{ $game->name }}</h2>
-                <span>{{ $game->rating }}</span>
+                <span class="rating">
+                    @for ($i = 0; $i < $game->rating; $i++)
+                        ⭐
+                    @endfor
+                    @for ($i = 0; $i < 5 - $game->rating; $i++)
+                        ☆
+                    @endfor
+                </span>
             </div>
 
             <div class="game-body">
-                <p>Genre: {{ $game->genre }}</p>
-                <p>Release Date:{{ $game->release_date }}</p>
+                <p><strong>Genre:</strong> {{ $game->genre }}</p>
+                <p><strong>Release Date:</strong> {{ $game->release_date }}</p>
 
                 <br>
 
-                <p>Description: {{ $game->description }}</p>
+                <p><strong>Description:</strong> {{ $game->description }}</p>
             </div>
 
             <div class="game-footer">
