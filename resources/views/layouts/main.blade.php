@@ -13,9 +13,8 @@
         <h1>Meus Jogos</h1>
         <nav>
             <ul>
-                <li><a href="#">Início</a></li>
-                <li><a href="#">Sobre</a></li>
-                <li><a href="#">Jogos</a></li>
+                <li><a href="{{ route('games.index') }}">Início</a></li>
+                <li><a href="{{ route('games.create') }}">Cadastrar</a></li>
             </ul>
         </nav>
     </header>
