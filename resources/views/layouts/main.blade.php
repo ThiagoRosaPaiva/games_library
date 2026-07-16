@@ -1,26 +1,51 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>CRUD - @yield('games', 'Jogos')</title>
+
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
-<body>
-    <header>
-        <h1>Meus Jogos</h1>
-        <nav>
-            <ul>
-                <li><a href="{{ route('games.index') }}">Início</a></li>
-                <li><a href="{{ route('games.create') }}">Cadastrar</a></li>
-            </ul>
-        </nav>
+<body class="bg-slate-100">
+
+    <header class="bg-[#314455] shadow-lg">
+
+        <div class="max-w-6xl mx-auto flex justify-between items-center py-5 px-8">
+
+            <h1 class="text-3xl font-bold text-white tracking-wide">
+                🎮 Meus Jogos
+            </h1>
+
+            <nav>
+                <ul class="flex gap-8">
+                    <li>
+                        <a href="{{ route('games.index') }}"
+                            class="text-white hover:text-[#97AABD] transition duration-200">
+                            Início
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ route('games.create') }}"
+                            class="bg-[#97AABD] text-[#314455] px-4 py-2 rounded-lg font-semibold hover:bg-white transition">
+                            Cadastrar
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+        </div>
+
     </header>
-    <main>
+
+    <main class="max-w-6xl mx-auto py-10 px-6">
+
         @yield('content')
+
     </main>
+
 </body>
 
 </html>
