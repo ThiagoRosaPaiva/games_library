@@ -26,7 +26,7 @@ class StoreGameRequest extends FormRequest
         return [
             'name' => ['required', 'string', 'max:100'],
             'genre' => ['required', 'string', 'max:50'],
-            'description' => ['string', 'min:50'],
+            'description' => ['required', 'string', 'min:20'],
             'release_date' => ['required', 'date'],
             'rating' => ['required', 'integer', 'between:1,5'],
         ];
@@ -40,7 +40,7 @@ class StoreGameRequest extends FormRequest
             'genre.required' => 'Preencher o gênero é obrigatório',
             'genre.max' => 'o campo gênero pode ter no máximo 50 caracteres',
             'description.required' => 'Preencher a descrição é obrigatório',
-            'description.min' => 'A descrição deve ter no mínimo 50 caracteres',
+            'description.min' => 'A descrição deve ter no mínimo 20 caracteres',
             'release_date.required' => 'A data de lançamento é obrigatória',
             'rating.required' => 'Informe a nota para este jogo',
             'rating.between' => 'A nota deve ser entre 1 e 5',
