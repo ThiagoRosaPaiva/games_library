@@ -23,11 +23,11 @@ class StoreGameRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name' => ['required'],
-            'genre' => ['required'],
-            'description' => ['required', 'min:50'],
-            'release_date' => ['required'],
-            'rating' => ['required', 'min:1', 'max:5'],
+            'name' => ['required', 'string', 'max:100'],
+            'genre' => ['required', 'string', 'max:50'],
+            'description' => ['required', 'string', 'min:50'],
+            'release_date' => ['required', 'date'],
+            'rating' => ['required', 'integer', 'between:1,5'],
         ];
     }
 }
