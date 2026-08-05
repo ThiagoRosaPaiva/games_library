@@ -16,34 +16,65 @@
 
             <div>
                 <label for="name" class="block mb-2 font-semibold text-[#314455]">Nome</label>
-                <input type="text" id="name" name="name" value="{{ $game->name }}"
+                <input type="text" id="name" name="name" value="{{ old('name', $game->name) }}"
                     class="w-full rounded-lg border border-slate-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#97AABD] transition">
+
+                @error('name')
+                    <p class="text-red-500 text-sm mt-1">
+                        {{ $message }}
+                    </p>
+                @enderror
             </div>
 
             <div>
                 <label for="genre" class="block mb-2 font-semibold text-[#314455]">Gênero</label>
-                <input type="text" id="genre" name="genre" value="{{ $game->genre }}"
+                <input type="text" id="genre" name="genre" value="{{ old('genre', $game->genre) }}"
                     class="w-full rounded-lg border border-slate-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#97AABD] transition">
+
+                @error('genre')
+                    <p class="text-red-500 text-sm mt-1">
+                        {{ $message }}
+                    </p>
+                @enderror
             </div>
 
             <div>
                 <label for="description" class="block mb-2 font-semibold text-[#314455]">Descrição</label>
                 <textarea id="description" name="description" rows="5"
-                    class="w-full rounded-lg border border-slate-300 px-4 py-3 resize-none focus:outline-none focus:ring-2 focus:ring-[#97AABD] transition">{{ $game->description }}</textarea>
+                    class="w-full rounded-lg border border-slate-300 px-4 py-3 resize-none focus:outline-none focus:ring-2 focus:ring-[#97AABD] transition">{{ old('description', $game->description) }}</textarea>
+
+                @error('description')
+                    <p class="text-red-500 text-sm mt-1">
+                        {{ $message }}
+                    </p>
+                @enderror
             </div>
 
             <div class="grid grid-cols-2 gap-6">
                 <div>
                     <label for="releaseDate" class="block mb-2 font-semibold text-[#314455]">Data de Lançamento</label>
-                    <input type="date" id="releaseDate" name="release_date" value="{{ $game->release_date }}"
+                    <input type="date" id="releaseDate" name="release_date"
+                        value="{{ old('release_date', $game->release_date) }}"
                         class="w-full rounded-lg border border-slate-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#97AABD] transition">
+
+                    @error('release_date')
+                        <p class="text-red-500 text-sm mt-1">
+                            {{ $message }}
+                        </p>
+                    @enderror
                 </div>
 
                 <div>
                     <label for="rating" class="block mb-2 font-semibold text-[#314455]">Nota</label>
                     <input type="number" id="rating" name="rating" min="1" max="5"
-                        value="{{ $game->rating }}"
+                        value="{{ old('rating', $game->rating) }}"
                         class="w-full rounded-lg border border-slate-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#97AABD] transition">
+
+                    @error('rating')
+                        <p class="text-red-500 text-sm mt-1">
+                            {{ $message }}
+                        </p>
+                    @enderror
                 </div>
             </div>
 
