@@ -40,6 +40,20 @@
 
     </header>
 
+    @if (session('success'))
+        <div class="max-w-7xl mx-auto mt-6 px-6">
+            <div
+                class="flex items-center gap-3 rounded-xl border border-green-200 bg-green-50 px-5 py-4 text-green-700 shadow-sm">
+
+                <span class="text-xl">✅</span>
+
+                <p class="font-medium">
+                    {{ session('success') }}
+                </p>
+            </div>
+        </div>
+    @endif
+
     <main class="max-w-6xl mx-auto py-10 px-6">
 
         @yield('content')
