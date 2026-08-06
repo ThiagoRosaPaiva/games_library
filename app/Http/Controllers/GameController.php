@@ -42,7 +42,7 @@ class GameController extends Controller
 
         $game->save();
 
-        return redirect()->route('games.index');
+        return redirect()->route('games.index')->with('success', 'Jogo cadastrado com sucesso');
     }
 
     /**
@@ -74,7 +74,7 @@ class GameController extends Controller
 
         $game->save();
 
-        return redirect()->route('games.index');
+        return redirect()->route('games.index')->with('success', 'Jogo Atualizado com successo');
     }
 
     /**
@@ -84,6 +84,6 @@ class GameController extends Controller
     {
         $game->delete();
 
-        return redirect()->route('games.index');
+        return redirect()->route('games.index')->with('success', 'Jogo excluído com sucesso');
     }
 }
